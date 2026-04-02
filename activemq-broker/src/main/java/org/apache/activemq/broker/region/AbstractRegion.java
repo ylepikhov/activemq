@@ -722,8 +722,8 @@ public abstract class AbstractRegion implements Region {
             Map<ActiveMQDestination, Destination> map = getDestinationMap();
             for (ActiveMQDestination key : map.keySet()) {
                 Destination destination = map.get(key);
-                if (destination instanceof CompositeDestinationFilter) {
-                    destination = ((CompositeDestinationFilter) destination).next;
+                while (destination instanceof org.apache.activemq.broker.region.DestinationFilter) {
+                    destination = ((org.apache.activemq.broker.region.DestinationFilter) destination).next;
                 }
                 if (destinationInterceptor != null) {
                     destination = destinationInterceptor.intercept(destination);
